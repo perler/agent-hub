@@ -6,6 +6,9 @@ A sidebar for running Claude Code out of VS Code / code-server. Four panels:
    (a client, a project, or a fresh scratch folder), names the session and opens it.
    Type a question (a client shortcode in front routes it), or paste an Asana task's name
    or a mail's subject: the box looks both up and says on its card which it found.
+   An `email <subject>` entry whose mail is not found (the lookup is retried once on an error or timeout) says
+   "sender not found, target guessed from subject" on the card; each miss is logged in
+   `~/logs/newtask-mail-lookup.jsonl`.
    The card waits for Enter (or 🚀 Go); ⇧Tab picks another folder, Esc goes back.
 2. **Favourites** — bookmarked directories; start or resume a session in one click.
    Resuming a folder with several sessions opens a picker.
