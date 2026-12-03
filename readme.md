@@ -9,6 +9,10 @@ A sidebar for running Claude Code out of VS Code / code-server. Four panels:
    An `email <subject>` entry whose mail is not found (the lookup is retried once on an error or timeout) says
    "sender not found, target guessed from subject" on the card; each miss is logged in
    `~/logs/newtask-mail-lookup.jsonl`.
+   A mail continues the folder that already holds its Gmail thread id or its `[Ticket#<digits>]`
+   (looked up in `TASK.md`, `HANDOFF.md` and the `.run-claude.sh` the box wrote); only without such
+   evidence is a model asked, and it is told the mail's sender and subject. An entry that is nothing
+   but `Re:`/`AW:`/`Fwd:`, ticket tags and "email" starts a new folder without asking a model.
    The card waits for Enter (or 🚀 Go); ⇧Tab picks another folder, Esc goes back.
 2. **Favourites** — bookmarked directories; start or resume a session in one click.
    Resuming a folder with several sessions opens a picker.
