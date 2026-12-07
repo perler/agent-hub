@@ -14,6 +14,10 @@ A sidebar for running Claude Code out of VS Code / code-server. Four panels:
    evidence is a model asked, and it is told the mail's sender and subject. An entry that is nothing
    but `Re:`/`AW:`/`Fwd:`, ticket tags and "email" starts a new folder without asking a model.
    The card waits for Enter (or 🚀 Go); ⇧Tab picks another folder, Esc goes back.
+   Routing sees each local repo's `description` from its `package.json` (up to 120 characters; repos
+   without one stay a bare name), so an entry about a feature of one of our own tools ("a bulk select
+   button for the Today list") lands in that tool's repo even without naming it. EEB EDV is described
+   as business admin only, never as a home for software we build.
 2. **Favourites** — bookmarked directories; start or resume a session in one click.
    Resuming a folder with several sessions opens a picker.
 3. **Sessions** — every Claude session on the machine, newest first, searchable by anything its tooltip shows,
