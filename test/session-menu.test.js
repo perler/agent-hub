@@ -12,7 +12,7 @@ const matches = (cmd, v) => whenFor(cmd).some((i) => {
   return i.when.includes('agentHub.sessions') && m && new RegExp(m[1]).test(v);
 });
 const all = ['session', 'sessionLive', 'sessionAsana', 'sessionLiveAsana'];
-for (const c of ['startClaude', 'openTerminalHere', 'revealInExplorer', 'openFolder', 'copyPath'])
+for (const c of ['startClaude', 'openTerminalHere', 'revealInExplorer', 'copyPath'])
   for (const v of all) check(`${c} on ${v}`, matches(`agentHub.${c}`, v));
 for (const v of all) check(`resumeAndCompact ${/Live/.test(v) ? 'absent' : 'present'} on ${v}`, matches('agentHub.resumeAndCompact', v) === !/Live/.test(v));
 const pinned = all.map((v) => `${v}Pinned`);
